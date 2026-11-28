@@ -276,47 +276,49 @@ section.body {
     line-height: normal;
 }
 
-/* table. copied from https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table */
 table {
-  border-collapse: collapse;
-  border: 2px solid rgb(140 140 140);
-  font-size: 0.8rem;
-  letter-spacing: 1px;
-}
-
-caption {
-  caption-side: bottom;
-  padding: 10px;
-  font-weight: bold;
-}
-
-thead,
-tfoot {
-  background-color: rgb(228 240 245);
+    border-collapse: collapse;
+    margin-block: 1em;
+    max-width: 100%;
+    font-size: 0.95em;
+    line-height: 1.4;
 }
 
 th,
 td {
-  border: 1px solid rgb(160 160 160);
-  padding: 8px 10px;
+    padding: 0.4em 0.6em;
+    text-align: start;
+    vertical-align: top;
 }
 
-td:last-of-type {
-  text-align: center;
+tr > :first-child {
+    padding-inline-start: 0;
 }
 
-tbody > tr:nth-of-type(even) {
-  background-color: rgb(237 238 242);
+tr > :last-child {
+    padding-inline-end: 0;
 }
 
-tfoot th {
-  text-align: right;
+thead {
+    border-bottom: 1px solid var(--color-tag1);
 }
 
-tfoot td {
-  font-weight: bold;
+tbody > tr + tr,
+tfoot {
+    border-top: 1px solid #ddd;
 }
 
+td a {
+    overflow-wrap: anywhere;
+}
+
+caption {
+    caption-side: bottom;
+    padding-top: 0.5em;
+    color: var(--color-tag1);
+    font-size: 0.9em;
+    text-align: start;
+}
 
 figure {
     display: flex;
