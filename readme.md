@@ -12,9 +12,9 @@ Then run `make publish-pages` whenever you want to build and publish the blog
 to https://sxlxc.pages.dev.
 This requires Node.js/npm as well as the existing Haskell build tools.
 
-The publish target uploads `_site` to the Pages production branch (`main`)
-and copies the custom 404 page to the location Pages expects. Build failures
-stop the upload. The original `make publish` target still publishes via rsync.
+The publish target rebuilds `_site` and uploads it to the Pages production branch (`main`).
+It copies the custom 404 page to the location Pages expects. Build failures
+stop the upload. `make publish` is an alias for `make publish-pages`.
 
 Override `PAGES_PROJECT` or `CLOUDFLARE_ACCOUNT_ID` when targeting another
 Pages project or account. For unattended deployments, supply a

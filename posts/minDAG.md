@@ -1,5 +1,5 @@
 ---
-title: DAG with smallest number of vertices
+title: 顶点最少的有向无环图
 tags: alg, combinatorics
 lang: zh
 date: 2023-01-26

@@ -1,6 +1,6 @@
 ---
 layout: post
-title:  "Bipartite Graph Drawing Problem"
+title:  "画二分图"
 tags: zzz
 hide: true
 date: 2022-05-05

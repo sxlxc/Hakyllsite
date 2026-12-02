@@ -1,5 +1,5 @@
 ---
-title: "Matroid cogirth and quotient path"
+title: "拟阵cogirth和quotient path"
 tags:  matroid, optimization
 author: Yu Cong, translated by GLM 5.3
 lang: zh

@@ -1,6 +1,6 @@
 ---
 layout: post
-title:  "Shifting Cards"
+title: 洗牌算法
 date:   2023-05-03
 hide: true
 tags: zzz

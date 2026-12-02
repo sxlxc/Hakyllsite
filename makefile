@@ -10,14 +10,13 @@ WRANGLER ?= npx --yes wrangler@4
 .DEFAULT_GOAL := build
 
 
-publish:
-	rsync -avz --delete -e ssh ./_site/ root@paqtt1611v:/var/www/talldoor
+publish: publish-pages
 
 # Authenticate once, then run make publish-pages for each update.
 pages-login:
 	$(WRANGLER) login
 
-publish-pages: build
+publish-pages: rebuild
 	cp _site/404/index.html _site/404.html
 	CLOUDFLARE_ACCOUNT_ID=$(CLOUDFLARE_ACCOUNT_ID) $(WRANGLER) pages deploy _site --project-name=$(PAGES_PROJECT) --branch=main
 # --- 

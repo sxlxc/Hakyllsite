@@ -12,6 +12,7 @@ import Hakyll
 import System.FilePath
 import Text.Pandoc hiding (getCurrentTime)
 import Text.Pandoc.Walk (walk)
+import Text.Pandoc.XML (escapeStringForXML)
 
 --------------------------------------------------------------------------------
 -- https://www.rohanjain.in/hakyll-clean-urls/
@@ -114,29 +115,6 @@ main = hakyllWith config $ do
       posts <- fmap (take 20) . recentFirst =<< loadPublishedPostSnapshots
       renderRss feedConfiguration feedCtx posts
 
-  match "notes/*" $ do
-    route cleanRoute
-    compile $ do
-      tocCtx <- getTocCtx (postCtxWithTags tags)
-      chaoDocCompiler
-        >>= loadAndApplyTemplate "templates/post.html" tocCtx
-        >>= loadAndApplyTemplate "templates/default.html" tocCtx
-        >>= relativizeUrls
-
-  create ["notes.html"] $ do
-    route cleanRoute
-    compile $ do
-      notes <- recentFirst =<< loadAll "notes/*"
-      let notesCtx =
-            listField "posts" postCtx (return notes)
-              `mappend` constField "title" "Notes"
-              `mappend` defaultContext
-      makeItem ""
-        >>= loadAndApplyTemplate "templates/notes.html" notesCtx
-        >>= loadAndApplyTemplate "templates/index.html" notesCtx
-        >>= relativizeUrls
-        >>= cleanIndexHtmls
-
   create ["archive.html"] $ do
     route cleanRoute
     compile $ do
@@ -156,7 +134,9 @@ main = hakyllWith config $ do
     compile $ do
       posts <- recentFirst =<< loadAll "posts/*"
       let indexCtx =
-            listField "posts" postCtx (return posts)
+            constField "title" (feedTitle feedConfiguration)
+              `mappend` boolField "isHome" (const True)
+              `mappend` listField "posts" postCtx (return posts)
               `mappend` defaultContext
       getResourceBody
         >>= applyAsTemplate indexCtx
@@ -164,20 +144,23 @@ main = hakyllWith config $ do
         >>= relativizeUrls
         >>= cleanIndexHtmls
 
-  match "templates/*" $ compile templateBodyCompiler
+  match ("templates/*" .&&. complement "templates/notes.html") $ compile templateBodyCompiler
 
--- https://robertwpearce.com/hakyll-pt-2-generating-a-sitemap-xml-file.html
--- create ["sitemap.xml"] $ do
---   route idRoute
---   compile $ do
---     posts <- recentFirst =<< loadAll "posts/*"
---     singlePages <- loadAll (fromList ["about.md"])
---     let pages = posts <> singlePages
---         sitemapCtx =
---           constField "root" root
---             <> listField "pages" postCtx (return pages) -- here
---     makeItem ""
---       >>= loadAndApplyTemplate "templates/sitemap.xml" sitemapCtx
+  create ["sitemap.xml"] $ do
+    route idRoute
+    compile $ do
+      pages <- loadAll (fromList ["index.html", "about.md", "archive.html", "tags.html"])
+      posts <- filterM (fmap not . isHiddenOrDraft) =<< loadAll "posts/*"
+      let locationCtx :: Context String
+          locationCtx =
+            mapContext (T.unpack . escapeStringForXML . T.pack . (siteRoot <>)) (cleanUrlField "loc")
+          sitemapCtx :: Context String
+          sitemapCtx = listField "pages" locationCtx (pure (pages <> posts))
+      makeItem "" >>= loadAndApplyTemplate "templates/sitemap.xml" sitemapCtx
+
+  create ["robots.txt"] $ do
+    route idRoute
+    compile $ makeItem $ unlines ["User-agent: *", "Allow: /", "", "Sitemap: " <> siteRoot <> "/sitemap.xml"]
 
 --------------------------------------------------------------------------------
 
@@ -220,6 +203,7 @@ postCtx =
   dateField "date" "%B %e, %Y"
     <> dateField "date" "%Y-%m-%d"
     <> isZhField
+    <> boolFieldM "noIndex" isHiddenOrDraft
     <> defaultContext
 
 postCtxWithTags :: Tags -> Context String
@@ -228,20 +212,23 @@ postCtxWithTags tags = tagsField "tags" tags `mappend` postCtx
 feedConfiguration :: FeedConfiguration
 feedConfiguration =
   FeedConfiguration
-    { feedTitle = "Talldoor",
+    { feedTitle = "sxlxc",
       feedDescription = "Articles from Yu Cong's blog",
       feedAuthorName = "Yu Cong",
       feedAuthorEmail = "sxlxcsxlxc+blog@gmail.com",
-      feedRoot = "https://talldoor.uk"
+      feedRoot = siteRoot
     }
 
 feedCtx :: Context String
 feedCtx = cleanUrlField "url" <> postCtx <> bodyField "description"
 
+siteRoot :: String
+siteRoot = "https://sxlxc.pages.dev"
+
 cleanUrlField :: String -> Context a
 cleanUrlField key =
   field key $
-    fmap (maybe "" (cleanIndexUrl . toUrl))
+    fmap (maybe "" (cleanIndexUrl . toUrl . normalise))
       . getRoute
       . itemIdentifier
 
@@ -250,13 +237,13 @@ cleanIndexUrl = replaceAll "/index.html" (const "/")
 
 loadPublishedPostSnapshots :: Compiler [Item String]
 loadPublishedPostSnapshots =
-  filterM isPublishedPost =<< loadAllSnapshots "posts/*" "content"
+  filterM (fmap not . isHiddenOrDraft) =<< loadAllSnapshots "posts/*" "content"
 
-isPublishedPost :: Item a -> Compiler Bool
-isPublishedPost item = do
+isHiddenOrDraft :: Item a -> Compiler Bool
+isHiddenOrDraft item = do
   hidden <- hasTruthyMetadataField "hide" item
   draft <- hasTruthyMetadataField "draft" item
-  pure (not (hidden || draft))
+  pure (hidden || draft)
 
 hasTruthyMetadataField :: String -> Item a -> Compiler Bool
 hasTruthyMetadataField key item =

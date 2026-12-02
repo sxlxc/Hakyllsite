@@ -1,5 +1,5 @@
 ---
-title: Primal Dual Method
+title: 原始对偶法
 tags: alg
 author: Yu Cong
 lang: zh

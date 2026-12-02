@@ -1,5 +1,5 @@
 ---
-title: Autoregressive Process & Weakly Stationarity
+title: 自回归过程和弱平稳性
 tags: econometrics
 lang: zh
 date: 2022-10-18

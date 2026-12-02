@@ -1,11 +1,9 @@
 ---
-title:  A Fully Dynamic Reachability Algorithm for Directed Graphs with an Almost Linear Update Time
+title: 有向图的动态可达性
 tags: zzz
 hide: true
 date: 2021-11-30
 ---
-
-在读的文章
   
 
 [A Fully Dynamic Reachability Algorithm for Directed Graphs with an Almost Linear Update Time](https://dl.acm.org/doi/pdf/10.1145/1007352.1007387)
