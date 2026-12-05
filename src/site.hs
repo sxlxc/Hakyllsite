@@ -149,14 +149,16 @@ main = hakyllWith config $ do
   create ["sitemap.xml"] $ do
     route idRoute
     compile $ do
-      pages <- loadAll (fromList ["index.html", "about.md", "archive.html", "tags.html"])
-      posts <- filterM (fmap not . isHiddenOrDraft) =<< loadAll "posts/*"
-      let locationCtx :: Context String
-          locationCtx =
-            mapContext (T.unpack . escapeStringForXML . T.pack . (siteRoot <>)) (cleanUrlField "loc")
+      let locationCtx = field "loc" (fmap (T.unpack . escapeStringForXML . T.pack) . sitemapUrl)
           sitemapCtx :: Context String
-          sitemapCtx = listField "pages" locationCtx (pure (pages <> posts))
+          sitemapCtx = listField "pages" locationCtx loadSitemapPages
       makeItem "" >>= loadAndApplyTemplate "templates/sitemap.xml" sitemapCtx
+
+  create ["sitemap.txt"] $ do
+    route idRoute
+    compile $ do
+      urls <- mapM sitemapUrl =<< loadSitemapPages
+      makeItem (unlines urls)
 
   create ["robots.txt"] $ do
     route idRoute
@@ -225,12 +227,20 @@ feedCtx = cleanUrlField "url" <> postCtx <> bodyField "description"
 siteRoot :: String
 siteRoot = "https://sxlxc.pages.dev"
 
+loadSitemapPages :: Compiler [Item String]
+loadSitemapPages = do
+  pages <- loadAll (fromList ["index.html", "about.md", "archive.html", "tags.html"])
+  posts <- filterM (fmap not . isHiddenOrDraft) =<< loadAll "posts/*"
+  pure (pages <> posts)
+
+sitemapUrl :: Item String -> Compiler String
+sitemapUrl = fmap (siteRoot <>) . cleanItemUrl
+
 cleanUrlField :: String -> Context a
-cleanUrlField key =
-  field key $
-    fmap (maybe "" (cleanIndexUrl . toUrl . normalise))
-      . getRoute
-      . itemIdentifier
+cleanUrlField key = field key cleanItemUrl
+
+cleanItemUrl :: Item a -> Compiler String
+cleanItemUrl = fmap (maybe "" (cleanIndexUrl . toUrl . normalise)) . getRoute . itemIdentifier
 
 cleanIndexUrl :: String -> String
 cleanIndexUrl = replaceAll "/index.html" (const "/")
