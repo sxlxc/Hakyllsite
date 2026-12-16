@@ -9,19 +9,24 @@ I'm a [third-year]{#phd-year} PhD student in the [Algorithms and Logic Group](ht
 
 ## paper {.unnumbered}
 
-Authors are listed alphabetically.
+Authors are listed alphabetically.\
+`AI`{.paper-ai} marks papers whose main contribution is an AI-generated solution.
 
 ::: {.ai-assisted-papers}
+
+- Surjective Minimum Violation on Posets `AI`{.paper-ai}\
+  [Yu Cong, Chao Xu, Junran Yu.\
+  [arXiv:2612.24691](https://arxiv.org/abs/2612.24691)]{.paper-details}
 
 - Cogirth-Strength Ratios and Matroid Rank Reduction  
   [Yu Cong, Chao Xu, Yajie Zhao.  
   [arXiv:2611.19447](https://arxiv.org/abs/2611.19447)]{.paper-details}
 
-- Sharp Bounds on the Number of Small Cuts `AI`{.paper-ai title="An AI-generated solution is the main contribution of this paper."}\
+- Sharp Bounds on the Number of Small Cuts `AI`{.paper-ai}\
   [Yu Cong, Chao Xu.  
   [arXiv:2609.10255](https://arxiv.org/abs/2609.10255)]{.paper-details}
 
-- Destroying Rigidity in the Plane `AI`{.paper-ai title="An AI-generated solution is the main contribution of this paper."}\
+- Destroying Rigidity in the Plane `AI`{.paper-ai}\
   [Yu Cong, Chao Xu, Yajie Zhao.  
   [arXiv:2610.38396](https://arxiv.org/abs/2610.38396)]{.paper-details}
 
@@ -29,7 +34,7 @@ Authors are listed alphabetically.
   [Yu Cong, Chao Xu, Yajie Zhao.  
   [arXiv:2608.16298](https://arxiv.org/abs/2608.16298)]{.paper-details}
 
-- Integrality-Gap Bounds for Weighted Matchoids and Matroid Intersection `AI`{.paper-ai title="An AI-generated solution is the main contribution of this paper."}\
+- Integrality-Gap Bounds for Weighted Matchoids and Matroid Intersection `AI`{.paper-ai}\
   [Yu Cong, Yajie Zhao.  
   *IJTCSFAW 2026*. [arXiv:2609.21477](https://arxiv.org/abs/2609.21477)]{.paper-details} [AI assists with technical work]{.paper-ai-caption}
 
