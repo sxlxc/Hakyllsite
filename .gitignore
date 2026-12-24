@@ -2,6 +2,7 @@ _cache/
 dist-newstyle/
 .DS_Store
 .vscode/
+.wrangler/
 cache/
 packagedb/
 build/
